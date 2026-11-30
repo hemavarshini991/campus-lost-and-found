@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="#">
+            <img
+                src="/images/detective.png"
+                class="brand-icon"
+                alt="Campus Lost and Found detective"
+            >
+            <span>
+                Campus Connect
+                <small>LOST & FOUND PORTAL</small>
+            </span>
+    </a>
+        <div id="top-user" class="top-user hidden"></div>
+    </header>
+
+    <main class="shell">
+
+        <!-- LOGIN AND REGISTRATION -->
+
+        <section id="auth-view" class="auth-layout">
+
+            <div class="intro">
+                <span class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</span>
+
+                <h1>
+                    Lost something?
+                    <br>
+                    <em>Found something?</em>
+                </h1>
+
+                <p>
+                    A safer and simpler way for our campus community
+                    to reunite people with their belongings.
+                </p>
+
+                <div class="intro-points">
+                    <span>✧ Private contact sharing</span>
+                    <span>✧ Student accounts</span>
+                    <span>✧ Track every claim</span>
+                </div>
+            </div>
+
+            <div class="auth-card">
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-auth="login">
+                        Log in
+                    </button>
+
+                    <button class="auth-tab" data-auth="register">
+                        Create account
+                    </button>
+                </div>
+
+                <!-- LOGIN FORM -->
+
+                <form id="login-form" class="auth-form">
+
+                    <h2>Welcome back</h2>
+                    <p class="muted">Log in with your student email.</p>
+
+                    <label>
+                        Email address
+                        <input
+                            name="email"
+                            type="email"
+                            required
+                            placeholder="you@university.edu"
+                        >
+                    </label>
+
+                    <label>
+                        Password
+                        <input
+                            name="password"
+                            type="password"
+                            required
+                            placeholder="Your password"
+                        >
+                    </label>
+                    <div class="forgot-password-link">
+                        <a href="#" id="forgot-password-trigger">Forgot Password?</a>
+                    </div>
+                    <button class="primary full" type="submit">
+                        Log in →
+                    </button>
+
+                </form>
+
+                <!-- REGISTRATION FORM -->
+
+                <form id="register-form" class="auth-form hidden">
+
+                    <h2>Create your account</h2>
+                    <p class="muted">Join your campus community.</p>
+
+                    <div class="form-grid">
+
+                        <label class="wide">
+                            Full name
+                            <input name="fullName" required>
+                        </label>
+
+                        <label>
+                            Phone number
+                            <input name="phone" type="tel" required>
+                        </label>
+
+                        <label>
+                            PRN
+                            <input name="PRN" >
+                        </label>
+
+                        <label class="wide">
+                            College email
+                            <input name="email" type="email" required>
+                        </label>
+
+                        <label>
+                            Password
+                            <input
+                                name="password"
+                                type="password"
+                                minlength="8"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Year
+                            <input name="year" required placeholder="1">
+                        </label>
+
+                        <label class="wide">
+                            Course
+                            <input name="course" required placeholder="CSE">
+                        </label>
+
+                    </div>
+
+                    <button class="primary full" type="submit">
+                        Create account →
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+
+                    <!-- MAIN APPLICATION -->
+
+                    <section id="app-view" class="hidden">
+
+                        <div>
+                            <span class="eyebrow">CAMPUS COMMUNITY</span>
+                            <h1 id="welcome-title">Hello!</h1>
+                            <p class="muted">
+                                Let's help belongings find their way home.
+                            </p>
+                        </div>
+
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+
+                            <button id="admin-panel-btn" class="ghost hidden" type="button">
+                                ⚙ Admin Panel
+                            </button>
+
+                            <button id="sidebar-open" class="ghost" type="button">
+                                ☰ Menu
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav class="main-nav">
+
+                <button class="nav-btn active" data-page="missing">
+                    Missing items
+                </button>
+
+                <button class="nav-btn" data-page="found">
+                    Found items
+                </button>
+
+            </nav>
+
+
+            <!-- SIDEBAR OVERLAY -->
+
+            <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+
+            <!-- SIDEBAR -->
+
+            <aside id="sidebar" class="sidebar hidden">
+
+                <div class="sidebar-heading">
+
+                    <h2>Menu</h2>
+
+                    <button id="sidebar-close" class="ghost" type="button">
+                        ✕
+                    </button>
+
+                </div>
+
+                <nav class="sidebar-nav">
+
+                    <button class="nav-btn" data-page="report">
+                        + Report an item
+                    </button>
+
+                    <button class="nav-btn" data-page="claims">
+                        Claims received
+                    </button>
+
+                    <button class="nav-btn" data-page="myclaims">
+                        My claims
+                    </button>
+
+                </nav>
+
+                <button id="logout-btn" class="ghost sidebar-logout" type="button">
+                    Log out
+                </button>
+
+            </aside>
+
+            <!-- MISSING ITEMS -->
+
+            <section id="page-missing" class="page">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">HELP SOMEONE FIND IT</span>
+                        <h2>Missing items</h2>
+                    </div>
+
+                    <span id="missing-count" class="count-pill">
+                        0 reports
+                    </span>
+                </div>
+                <div class="filter-bar">
+
+                <label>
+                    Category
+                    <select id="missing-category-filter">
+                        <option value="">All categories</option>
+                        <option>Electronics</option>
+                        <option>Accessories</option>
+                        <option>Books & notes</option>
+                        <option>Clothing</option>
+                        <option>ID & cards</option>
+                        <option>Keys</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label>
+                    Place
+                    <select id="missing-place-filter">
+                        <option value="">All places</option>
+                    </select>
+                </label>
+
+                <button type="button" class="ghost" id="reset-missing-filters">
+                    Reset filters
+                </button>
+
+                </div>
+
+                <div id="missing-list" class="item-grid"></div>
+
+            </section>
+
+
+            <!-- FOUND ITEMS -->
+
+            <section id="page-found" class="page hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">FOUND ON CAMPUS</span>
+                        <h2>Found items</h2>
+                    </div>
+
+                    <span id="found-count" class="count-pill">
+                        0 reports
+                    </span>
+                </div>
+
+                <div class="filter-bar">
+
+                    <label>
+                        Category
+                        <select id="found-category-filter">
+                            <option value="">All categories</option>
+                            <option>Electronics</option>
+                            <option>Accessories</option>
+                            <option>Books & notes</option>
+                            <option>Clothing</option>
+                            <option>ID & cards</option>
+                            <option>Keys</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Place
+                        <select id="found-place-filter">
+                            <option value="">All places</option>
+                        </select>
+                    </label>
+
+                    <button type="button" class="ghost" id="reset-found-filters">
+                        Reset filters
+                    </button>
+
+                </div>
+
+                <div id="found-list" class="item-grid"></div>
+
+            </section>
+
+
+            <!-- REPORT ITEM -->
+
+            <section id="page-report" class="page hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ADD A COMMUNITY REPORT</span>
+                        <h2>Report an item</h2>
+                        <p class="muted">
+                            Share details to help identify the item.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="item-form" class="panel report-form">
+
+                    <div class="form-grid">
+
+                        <label>
+                            Report type
+                            <select name="type" required>
+                                <option value="missing">I lost an item</option>
+                                <option value="found">I found an item</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Category
+                            <select name="category" required>
+                                <option value="">Choose category</option>
+                                <option>Electronics</option>
+                                <option>Accessories</option>
+                                <option>Books & notes</option>
+                                <option>Clothing</option>
+                                <option>ID & cards</option>
+                                <option>Keys</option>
+                                <option>Other</option>
+                            </select>
+                        </label>
+
+                        <label class="wide">
+                            Item name
+                            <input
+                                name="title"
+                                required
+                                placeholder="Example: Black wireless earbuds"
+                            >
+                        </label>
+
+                        <label class="wide">
+                            Description
+                            <textarea
+                                name="description"
+                                rows="4"
+                                required
+                                placeholder="Colour, brand, marks, dimensions..."
+                            ></textarea>
+                        </label>
+
+                        <label>
+                            Location
+                            <input
+                                name="location"
+                                required
+                                placeholder="Where was it lost or found?"
+                            >
+                        </label>
+
+                        <label>
+                            Date
+                            <input name="date" type="date" required>
+                        </label>
+
+                        <label class="wide">
+                            Upload Image (optional)
+                            <input name="image" type="file" accept="image/*">
+                            <span id="current-image-text"></span>
+                        </label>
+
+                    </div>
+
+                    <button class="primary" id="report-submit-btn" type="submit">
+                        Publish report →
+                    </button>
+                </form>
+
+            </section>
+
+
+            <!-- CLAIMS RECEIVED -->
+
+            <section id="page-claims" class="page hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">REVIEW REQUESTS</span>
+                        <h2>Claims received</h2>
+                        <p class="muted">
+                            Requests for items you reported as found.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="received-list" class="stack-list"></div>
+
+            </section>
+
+
+            <!-- MY CLAIMS -->
+
+            <section id="page-myclaims" class="page hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR REQUESTS</span>
+                        <h2>My claims</h2>
+                        <p class="muted">
+                            Follow the status of your requests.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="myclaims-list" class="stack-list"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <div id="toast" class="toast"></div>
+
+    <footer>
+        Made for a more connected campus <span>✦</span>
+    </footer>
+
+</body>
+</html>
